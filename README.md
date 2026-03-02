@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NPI Negotiation Letter Generator
 
-## Getting Started
+AI-powered repair request letter generator for home inspection negotiations. Built for [Noble Property Inspections](https://nobleinspections.com).
 
-First, run the development server:
+## What It Does
+
+After a home inspection, buyers need to negotiate repairs with the seller. This app lets you:
+
+1. **Import** an inspection report (paste text or upload PDF)
+2. **Review** AI-extracted defects grouped by category with severity ratings
+3. **Customize** letter tone, request types, and cost estimates
+4. **Generate** a professionally worded repair request letter with streaming AI output
+
+## Features
+
+- 🤖 **AI-Powered Analysis** — Claude extracts and categorizes all defects from inspection reports
+- 📄 **PDF Upload** — Upload PDF inspection reports for automatic text extraction
+- ✅ **Smart Selection** — Quick-select critical/major findings, edit descriptions inline
+- 🎯 **Per-Item Control** — Set repair/credit/reduction request type globally or per finding
+- 📝 **Streaming Generation** — Watch the letter generate in real-time
+- 📋 **Multiple Export Formats** — Copy, Word (.docx), PDF, or email draft
+- 💾 **Auto-Save** — Draft saved to localStorage, survives page refresh
+- 📱 **Mobile Responsive** — Works on desktop and mobile
+- 🎨 **NPI Branded** — Navy #1B2A4A and gold #C9A84C color scheme
+
+## Quick Start
 
 ```bash
+npm install
+cp .env.example .env.local  # Add your Anthropic API key
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) and click **"Load Demo Report"** to test the full flow.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js 14 (App Router) + TypeScript
+- Tailwind CSS
+- Claude API (Anthropic) for AI analysis and letter generation
+- `pdf-parse` for PDF text extraction
+- `docx` for Word document export
+- `jspdf` for PDF export
 
-## Learn More
+## Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Description |
+|----------|-------------|
+| `ANTHROPIC_API_KEY` | Your Anthropic API key |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## API Routes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `POST /api/parse-report` — Analyzes inspection report text/PDF, returns structured findings
+- `POST /api/generate-letter` — Generates repair request letter (SSE streaming)
